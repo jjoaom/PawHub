@@ -1,0 +1,138 @@
+@startuml
+' Diagrama de classes — serviços, repositórios e enums (entidades JPA omitidas)
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam defaultFontSize 11
+
+top to bottom direction
+
+skinparam class {
+  BackgroundColor White
+  BorderColor #888
+  ArrowColor #555
+}
+
+skinparam package {
+  BackgroundColor #F5F5F5
+  BorderColor #AAAAAA
+}
+
+skinparam linetype ortho
+skinparam ranksep 30
+skinparam nodesep 20
+
+' ─────────────────────────────────────────────
+' SERVIÇOS
+' ─────────────────────────────────────────────
+package "Services" {
+
+  class VacinaService <<service>> {
+    - vacinaRepository: VacinaRepository
+    - animalRepository: AnimalRepository
+    - anexoService: AnexoService
+    - entityManager: EntityManager
+  }
+
+  class MedicamentoService <<service>> {
+    - medicamentoRepository: MedicamentoRepository
+    - animalRepository: AnimalRepository
+    - entityManager: EntityManager
+  }
+
+  class ConsultaService <<service>> {
+    - consultaRepository: ConsultaRepository
+    - animalRepository: AnimalRepository
+    - anexoService: AnexoService
+  }
+
+  class ProcedimentoService <<service>> {
+    - procedimentoRepository: ProcedimentoRepository
+    - animalRepository: AnimalRepository
+    - anexoService: AnexoService
+  }
+
+  class PerfilComportamentalService <<service>> {
+    - perfilRepository: PerfilComportamentalRepository
+    - animalRepository: AnimalRepository
+    - qrCodeService: QrCodeService
+  }
+
+  class AnexoService <<service>> {
+    - anexoRepository: AnexoRepository
+  }
+
+}
+
+' ─────────────────────────────────────────────
+' REPOSITÓRIOS
+' ─────────────────────────────────────────────
+package "Repositories" {
+
+  interface VacinaRepository               <<repository>>
+  interface MedicamentoRepository          <<repository>>
+  interface ConsultaRepository             <<repository>>
+  interface ProcedimentoRepository         <<repository>>
+  interface AnimalRepository               <<repository>>
+  interface PerfilComportamentalRepository <<repository>>
+  interface AnexoRepository                <<repository>>
+  interface UserRepository                 <<repository>>
+  interface UserTokenRepository            <<repository>>
+  interface RefreshTokenRepository         <<repository>>
+
+}
+
+' ─────────────────────────────────────────────
+' INFRAESTRUTURA / OUTROS
+' ─────────────────────────────────────────────
+package "Infra / Outros" {
+
+  class EntityManager
+  class QrCodeService <<service>>
+
+}
+
+' ─────────────────────────────────────────────
+' ENUMS (apenas nomes)
+' ─────────────────────────────────────────────
+package "Enums" {
+
+  enum AnimalSex
+  enum AnimalEspecie
+  enum AnimalFase
+  enum AnimalSize
+  enum AnimalStatus
+  enum DoseVacina
+  enum MedicamentoType
+  enum TokenPurpose
+  enum Permissions
+  enum StatusCompatibilidade
+
+}
+
+' ─────────────────────────────────────────────
+' DEPENDÊNCIAS — Serviços → Repositórios
+' ─────────────────────────────────────────────
+VacinaService          --> VacinaRepository
+VacinaService          --> AnimalRepository
+VacinaService          --> AnexoService
+VacinaService          --> EntityManager
+
+MedicamentoService     --> MedicamentoRepository
+MedicamentoService     --> AnimalRepository
+MedicamentoService     --> EntityManager
+
+ConsultaService        --> ConsultaRepository
+ConsultaService        --> AnimalRepository
+ConsultaService        --> AnexoService
+
+ProcedimentoService    --> ProcedimentoRepository
+ProcedimentoService    --> AnimalRepository
+ProcedimentoService    --> AnexoService
+
+PerfilComportamentalService --> PerfilComportamentalRepository
+PerfilComportamentalService --> AnimalRepository
+PerfilComportamentalService --> QrCodeService
+
+AnexoService           --> AnexoRepository
+
+@enduml

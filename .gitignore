@@ -1,0 +1,9 @@
+.vscode
+.env
+
+#serviceAccountKey.json
+
+/Codigo/flutter_old
+
+node_modules/
+**/node_modules/

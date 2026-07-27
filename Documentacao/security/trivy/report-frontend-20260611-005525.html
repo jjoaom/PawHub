@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <style>
+      * {
+        font-family: Arial, Helvetica, sans-serif;
+      }
+      h1 {
+        text-align: center;
+      }
+      .group-header th {
+        font-size: 200%;
+      }
+      .sub-header th {
+        font-size: 150%;
+      }
+      table, th, td {
+        border: 1px solid black;
+        border-collapse: collapse;
+        white-space: nowrap;
+        padding: .3em;
+      }
+      table {
+        margin: 0 auto;
+      }
+      .severity {
+        text-align: center;
+        font-weight: bold;
+        color: #fafafa;
+      }
+      .severity-LOW .severity { background-color: #5fbb31; }
+      .severity-MEDIUM .severity { background-color: #e9c600; }
+      .severity-HIGH .severity { background-color: #ff8800; }
+      .severity-CRITICAL .severity { background-color: #e40000; }
+      .severity-UNKNOWN .severity { background-color: #747474; }
+      .severity-LOW { background-color: #5fbb3160; }
+      .severity-MEDIUM { background-color: #e9c60060; }
+      .severity-HIGH { background-color: #ff880060; }
+      .severity-CRITICAL { background-color: #e4000060; }
+      .severity-UNKNOWN { background-color: #74747460; }
+      table tr td:first-of-type {
+        font-weight: bold;
+      }
+      .links a,
+      .links[data-more-links=on] a {
+        display: block;
+      }
+      .links[data-more-links=off] a:nth-of-type(1n+5) {
+        display: none;
+      }
+      a.toggle-more-links { cursor: pointer; }
+    </style>
+    <title>scripts-frontend (alpine 3.24.0) - Trivy Report - 2026-06-11 03:57:20.554596663 +0000 UTC m=+114.042220119 </title>
+    <script>
+      window.onload = function() {
+        document.querySelectorAll('td.links').forEach(function(linkCell) {
+          var links = [].concat.apply([], linkCell.querySelectorAll('a'));
+          [].sort.apply(links, function(a, b) {
+            return a.href > b.href ? 1 : -1;
+          });
+          links.forEach(function(link, idx) {
+            if (links.length > 3 && 3 === idx) {
+              var toggleLink = document.createElement('a');
+              toggleLink.innerText = "Toggle more links";
+              toggleLink.href = "#toggleMore";
+              toggleLink.setAttribute("class", "toggle-more-links");
+              linkCell.appendChild(toggleLink);
+            }
+            linkCell.appendChild(link);
+          });
+        });
+        document.querySelectorAll('a.toggle-more-links').forEach(function(toggleLink) {
+          toggleLink.onclick = function() {
+            var expanded = toggleLink.parentElement.getAttribute("data-more-links");
+            toggleLink.parentElement.setAttribute("data-more-links", "on" === expanded ? "off" : "on");
+            return false;
+          };
+        });
+      };
+    </script>
+  </head>
+  <body>
+    <h1>scripts-frontend (alpine 3.24.0) - Trivy Report - 2026-06-11 03:57:20.554997144 +0000 UTC m=+114.042620600</h1>
+    <table>
+      <tr class="group-header"><th colspan="6">alpine</th></tr>
+      <tr class="sub-header">
+        <th>Package</th>
+        <th>Vulnerability ID</th>
+        <th>Severity</th>
+        <th>Installed Version</th>
+        <th>Fixed Version</th>
+        <th>Links</th>
+      </tr>
+      <tr class="severity-HIGH">
+        <td class="pkg-name">libcrypto3</td>
+        <td>CVE-2026-45447</td>
+        <td class="severity">HIGH</td>
+        <td class="pkg-version">3.5.6-r0</td>
+        <td>3.5.7-r0</td>
+        <td class="links" data-more-links="off">
+          <a href="https://github.com/openssl/openssl/commit/3aad5eb7af4de4ee0633c30a8541a54d9bbde63c">https://github.com/openssl/openssl/commit/3aad5eb7af4de4ee0633c30a8541a54d9bbde63c</a>
+          <a href="https://github.com/openssl/openssl/commit/7d4a980c62258c5910cc883936e0c8dbab4d75a8">https://github.com/openssl/openssl/commit/7d4a980c62258c5910cc883936e0c8dbab4d75a8</a>
+          <a href="https://github.com/openssl/openssl/commit/9dfd688ad2290fc5075cacbc9bf0c9a93eefed54">https://github.com/openssl/openssl/commit/9dfd688ad2290fc5075cacbc9bf0c9a93eefed54</a>
+          <a href="https://github.com/openssl/openssl/commit/a541ae8bfe849a30cc885e8780715c0f488e496c">https://github.com/openssl/openssl/commit/a541ae8bfe849a30cc885e8780715c0f488e496c</a>
+          <a href="https://github.com/openssl/openssl/commit/c505d7559da5d5f9f2c3913c6883a5562ce7273e">https://github.com/openssl/openssl/commit/c505d7559da5d5f9f2c3913c6883a5562ce7273e</a>
+          <a href="https://openssl-library.org/news/secadv/20260609.txt">https://openssl-library.org/news/secadv/20260609.txt</a>
+          <a href="https://ubuntu.com/security/notices/USN-8414-1">https://ubuntu.com/security/notices/USN-8414-1</a>
+          <a href="https://ubuntu.com/security/notices/USN-8414-2">https://ubuntu.com/security/notices/USN-8414-2</a>
+          <a href="https://www.cve.org/CVERecord?id=CVE-2026-45447">https://www.cve.org/CVERecord?id=CVE-2026-45447</a>
+        </td>
+      </tr>
+      <tr class="severity-MEDIUM">
+        <td class="pkg-name">libcrypto3</td>
+        <td>CVE-2026-34182</td>
+        <td class="severity">MEDIUM</td>
+        <td class="pkg-version">3.5.6-r0</td>
+        <td>3.5.7-r0</td>
+        <td class="links" data-more-links="off">
+          <a href="https://github.com/openssl/openssl/commit/03c1f4d45fb963aee7d5833390c507cd290182bc">https://github.com/openssl/openssl/commit/03c1f4d45fb963aee7d5833390c507cd290182bc</a>
+          <a href="https://github.com/openssl/openssl/commit/439ed7d2c0962ce964482727264668bf277c333f">https://github.com/openssl/openssl/commit/439ed7d2c0962ce964482727264668bf277c333f</a>
+          <a href="https://github.com/openssl/openssl/commit/7947e6a81eb8776802f159fb6762cb7fcf7e34c7">https://github.com/openssl/openssl/commit/7947e6a81eb8776802f159fb6762cb7fcf7e34c7</a>
+          <a href="https://github.com/openssl/openssl/commit/9fd97f8cfdc2c0be214998de3b2b55c8edf6c7ac">https://github.com/openssl/openssl/commit/9fd97f8cfdc2c0be214998de3b2b55c8edf6c7ac</a>
+          <a href="https://github.com/openssl/openssl/commit/d2ca86bcd43e4f17d899f347101766b6107676e0">https://github.com/openssl/openssl/commit/d2ca86bcd43e4f17d899f347101766b6107676e0</a>
+          <a href="https://openssl-library.org/news/secadv/20260609.txt">https://openssl-library.org/news/secadv/20260609.txt</a>
+          <a href="https://ubuntu.com/security/notices/USN-8414-1">https://ubuntu.com/security/notices/USN-8414-1</a>
+          <a href="https://ubuntu.com/security/notices/USN-8414-2">https://ubuntu.com/security/notices/USN-8414-2</a>
+          <a href="https://www.cve.org/CVERecord?id=CVE-2026-34182">https://www.cve.org/CVERecord?id=CVE-2026-34182</a>
+        </td>
+      </tr>
+      <tr class="severity-MEDIUM">
+        <td class="pkg-name">libcrypto3</td>
+        <td>CVE-2026-34183</td>
+        <td class="severity">MEDIUM</td>
+        <td class="pkg-version">3.5.6-r0</td>
+        <td>3.5.7-r0</td>
+        <td class="links" data-more-links="off">
+          <a href="https://github.com/openssl/openssl/commit/5b306efb0b3779dfdd0803b4afc9d08c91f11517">https://github.com/openssl/openssl/commit/5b306efb0b3779dfdd0803b4afc9d08c91f11517</a>
+          <a href="https://github.com/openssl/openssl/commit/7d06955ebe0ecf8adfd4c1e92018586da47ef9ac">https://github.com/openssl/openssl/commit/7d06955ebe0ecf8adfd4c1e92018586da47ef9ac</a>
+          <a href="https://github.com/openssl/openssl/commit/d2e9efbe4900a373227deb136e8665401404ffac">https://github.com/openssl/openssl/commit/d2e9efbe4900a373227deb136e8665401404ffac</a>
+          <a href="https://github.com/openssl/openssl/commit/fbaa83859c01ad64f497b757aaf51be7d05ed9eb">https://github.com/openssl/openssl/commit/fbaa83859c01ad64f497b757aaf51be7d05ed9eb</a>
+          <a href="https://openssl-library.org/news/secadv/20260609.txt">https://openssl-library.org/news/secadv/20260609.txt</a>
+          <a href="https://ubuntu.com/security/notices/USN-8414-1">https://ubuntu.com/security/notices/USN-8414-1</a>
+          <a href="https://www.cve.org/CVERecord?id=CVE-2026-34183">https://www.cve.org/CVERecord?id=CVE-2026-34183</a>
+        </td>
+      </tr>
+      <tr class="severity-MEDIUM">
+        <td class="pkg-name">libcrypto3</td>
+        <td>CVE-2026-42764</td>
+        <td class="severity">MEDIUM</td>
+        <td class="pkg-version">3.5.6-r0</td>
+        <td>3.5.7-r0</td>
+        <td class="links" data-more-links="off">
+          <a href="https://github.com/openssl/openssl/commit/5e3ed291b8af0b03d5d3b9e56a1da69a187e9729">https://github.com/openssl/openssl/commit/5e3ed291b8af0b03d5d3b9e56a1da69a187e9729</a>
+          <a href="https://github.com/openssl/openssl/commit/a45a0aba8095682c88ff4fc4a784892b8c6f0677">https://github.com/openssl/openssl/commit/a45a0aba8095682c88ff4fc4a784892b8c6f0677</a>
+          <a href="https://github.com/openssl/openssl/commit/bf29a458c1a231eca87e384c62b9c2553fa57a91">https://github.com/openssl/openssl/commit/bf29a458c1a231eca87e384c62b9c2553fa57a91</a>
+          <a href="https://openssl-library.org/news/secadv/20260609.txt">https://openssl-library.org/news/secadv/20260609.txt</a>
+          <a href="https://ubuntu.com/security/notices/USN-8414-1">https://ubuntu.com/security/notices/USN-8414-1</a>
+          <a href="https://www.cve.org/CVERecord?id=CVE-2026-42764">https://www.cve.org/CVERecord?id=CVE-2026-42764</a>
+        </td>
+      </tr>
+      <tr class="severity-MEDIUM">
+        <td class="pkg-name">libcrypto3</td>
+        <td>CVE-2026-45445</td>
+        <td class="severity">MEDIUM</td>
+        <td class="pkg-version">3.5.6-r0</td>
+        <td>3.5.7-r0</td>
+        <td class="links" data-more-links="off">
+          <a href="https://github.com/openssl/openssl/commit/323f0b6e7d530a4cb4336d50c88cb70f3ac2a451">https://github.com/openssl/openssl/commit/323f0b6e7d530a4cb4336d50c88cb70f3ac2a451</a>
+          <a href="https://github.com/openssl/openssl/commit/787a6dfba81b7b09c1e05ab31396c0cd7c36b3f7">https://github.com/openssl/openssl/commit/787a6dfba81b7b09c1e05ab31396c0cd7c36b3f7</a>
+          <a href="https://github.com/openssl/openssl/commit/7ac4715234ee72d9f3c93426a2c08554b5b771af">https://github.com/openssl/openssl/commit/7ac4715234ee72d9f3c93426a2c08554b5b771af</a>
+          <a href="https://github.com/openssl/openssl/commit/843c9b94ca9c2ed248bb30127bb4f3d7af0d607c">https://github.com/openssl/openssl/commit/843c9b94ca9c2ed248bb30127bb4f3d7af0d607c</a>
+          <a href="https://github.com/openssl/openssl/commit/983d54b5cce8d16147548ed1a37892d1720bbab6">https://github.com/openssl/openssl/commit/983d54b5cce8d16147548ed1a37892d1720bbab6</a>
+          <a href="https://openssl-library.org/news/secadv/20260609.txt">https://openssl-library.org/news/secadv/20260609.txt</a>
+          <a href="https://ubuntu.com/security/notices/USN-8414-1">https://ubuntu.com/security/notices/USN-8414-1</a>
+          <a href="https://www.cve.org/CVERecord?id=CVE-2026-45445">https://www.cve.org/CVERecord?id=CVE-2026-45445</a>
+        </td>
+      </tr>
+      <tr class="severity-LOW">
+        <td class="pkg-name">libcrypto3</td>
+        <td>CVE-2026-34180</td>
+        <td class="severity">LOW</td>
+        <td class="pkg-version">3.5.6-r0</td>
+        <td>3.5.7-r0</td>
+        <td class="links" data-more-links="off">
+          <a href="https://github.com/openssl/openssl/commit/1c6908e4fa5fa568752221d8eaf561a809751e5d">https://github.com/openssl/openssl/commit/1c6908e4fa5fa568752221d8eaf561a809751e5d</a>
+          <a href="https://github.com/openssl/openssl/commit/cbe418ae978539cf14a398a207dba834c0e93e83">https://github.com/openssl/openssl/commit/cbe418ae978539cf14a398a207dba834c0e93e83</a>
+          <a href="https://github.com/openssl/openssl/commit/d93853c42110d6319e3df07842b488cb9f7ac5ff">https://github.com/openssl/openssl/commit/d93853c42110d6319e3df07842b488cb9f7ac5ff</a>
+          <a href="https://github.com/openssl/openssl/commit/da5d62af75f69d6fbf7803743d7c56ac75461e43">https://github.com/openssl/openssl/commit/da5d62af75f69d6fbf7803743d7c56ac75461e43</a>
+          <a href="https://github.com/openssl/openssl/commit/f696c73c3e61b8c502d040af62e690c060908a16">https://github.com/openssl/openssl/commit/f696c73c3e61b8c502d040af62e690c060908a16</a>
+          <a href="https://openssl-library.org/news/secadv/20260609.txt">https://openssl-library.org/news/secadv/20260609.txt</a>
+          <a href="https://ubuntu.com/security/notices/USN-8414-1">https://ubuntu.com/security/notices/USN-8414-1</a>
+          <a href="https://ubuntu.com/security/notices/USN-8414-2">https://ubuntu.com/security/notices/USN-8414-2</a>
+          <a href="https://www.cve.org/CVERecord?id=CVE-2026-34180">https://www.cve.org/CVERecord?id=CVE-2026-34180</a>
+        </td>
+      </tr>
+      <tr class="severity-LOW">
+        <td class="pkg-name">libcrypto3</td>
+        <td>CVE-2026-34181</td>
+        <td class="severity">LOW</td>
+        <td class="pkg-version">3.5.6-r0</td>
+        <td>3.5.7-r0</td>
+        <td class="links" data-more-links="off">
+          <a href="https://github.com/openssl/openssl/commit/0300eb9ddce7a0895bf301a4b0c03a9da2313a0f">https://github.com/openssl/openssl/commit/0300eb9ddce7a0895bf301a4b0c03a9da2313a0f</a>
+          <a href="https://github.com/openssl/openssl/commit/79eb76a937e474bb7610a0a3dc57131dc8dc6610">https://github.com/openssl/openssl/commit/79eb76a937e474bb7610a0a3dc57131dc8dc6610</a>
+          <a href="https://github.com/openssl/openssl/commit/85dcbb3abaa4878af5c8fbbe11bce708fcf984a7">https://github.com/openssl/openssl/commit/85dcbb3abaa4878af5c8fbbe11bce708fcf984a7</a>
+          <a href="https://github.com/openssl/openssl/commit/ec36f2417c4ddd8cabce4b4a60a3d7a7365f2d81">https://github.com/openssl/openssl/commit/ec36f2417c4ddd8cabce4b4a60a3d7a7365f2d81</a>
+          <a href="https://openssl-library.org/news/secadv/20260609.txt">https://openssl-library.org/news/secadv/20260609.txt</a>
+          <a href="https://ubuntu.com/security/notices/USN-8414-1">https://ubuntu.com/security/notices/USN-8414-1</a>
+          <a href="https://www.cve.org/CVERecord?id=CVE-2026-34181">https://www.cve.org/CVERecord?id=CVE-2026-34181</a>
+        </td>
+      </tr>
+      <tr class="severity-LOW">
+        <td class="pkg-name">libcrypto3</td>
+        <td>CVE-2026-42766</td>
+        <td class="severity">LOW</td>
+        <td class="pkg-version">3.5.6-r0</td>
+        <td>3.5.7-r0</td>
+        <td class="links" data-more-links="off">
+          <a href="https://github.com/openssl/openssl/commit/056d06c1918fafbb98c1c85a02e4c47cc4e199ce">https://github.com/openssl/openssl/commit/056d06c1918fafbb98c1c85a02e4c47cc4e199ce</a>
+          <a href="https://github.com/openssl/openssl/commit/12bc26ffb3a2be728c9b86e1cae277de5b33dfa4">https://github.com/openssl/openssl/commit/12bc26ffb3a2be728c9b86e1cae277de5b33dfa4</a>
+          <a href="https://github.com/openssl/openssl/commit/3ff64913615d648cfbb6a6f1cf5529ae7ea829d7">https://github.com/openssl/openssl/commit/3ff64913615d648cfbb6a6f1cf5529ae7ea829d7</a>
+          <a href="https://github.com/openssl/openssl/commit/ab52d88cb5374876d59aee3c91f9e4ccce2b7ce4">https://github.com/openssl/openssl/commit/ab52d88cb5374876d59aee3c91f9e4ccce2b7ce4</a>
+          <a href="https://github.com/openssl/openssl/commit/da26f368732b83e40e9d356fe61c3d3aaab6d2e8">https://github.com/openssl/openssl/commit/da26f368732b83e40e9d356fe61c3d3aaab6d2e8</a>
+          <a href="https://openssl-library.org/news/secadv/20260609.txt">https://openssl-library.org/news/secadv/20260609.txt</a>
+          <a href="https://ubuntu.com/security/notices/USN-8414-1">https://ubuntu.com/security/notices/USN-8414-1</a>
+          <a href="https://ubuntu.com/security/notices/USN-8414-2">https://ubuntu.com/security/notices/USN-8414-2</a>
+          <a href="https://www.cve.org/CVERecord?id=CVE-2026-42766">https://www.cve.org/CVERecord?id=CVE-2026-42766</a>
+        </td>
+      </tr>
+      <tr class="severity-LOW">
+        <td class="pkg-name">libcrypto3</td>
+        <td>CVE-2026-42767</td>
+        <td class="severity">LOW</td>
+        <td class="pkg-version">3.5.6-r0</td>
+        <td>3.5.7-r0</td>
+        <td class="links" data-more-links="off">
+          <a href="https://github.com/openssl/openssl/commit/61a86a8cd73546c9fea916f3d304c1293e05c046">https://github.com/openssl/openssl/commit/61a86a8cd73546c9fea916f3d304c1293e05c046</a>
+          <a href="https://github.com/openssl/openssl/commit/665d5254083affde9982efca7c41dd01cacc8774">https://github.com/openssl/openssl/commit/665d5254083affde9982efca7c41dd01cacc8774</a>
+          <a href="https://github.com/openssl/openssl/commit/810b722f772652ad48042bcc7ab07e3414b11d0f">https://github.com/openssl/openssl/commit/810b722f772652ad48042bcc7ab07e3414b11d0f</a>
+          <a href="https://github.com/openssl/openssl/commit/b90ff3b1bd33b1c18e6a09936d097c2eddef8873">https://github.com/openssl/openssl/commit/b90ff3b1bd33b1c18e6a09936d097c2eddef8873</a>
+          <a href="https://github.com/openssl/openssl/commit/e6f912907fc2ec82a0fd07aae55172c5e5e3d90d">https://github.com/openssl/openssl/commit/e6f912907fc2ec82a0fd07aae55172c5e5e3d90d</a>
+          <a href="https://openssl-library.org/news/secadv/20260609.txt">https://openssl-library.org/news/secadv/20260609.txt</a>
+          <a href="https://ubuntu.com/security/notices/USN-8414-1">https://ubuntu.com/security/notices/USN-8414-1</a>
+          <a href="https://www.cve.org/CVERecord?id=CVE-2026-42767">https://www.cve.org/CVERecord?id=CVE-2026-42767</a>
+        </td>
+      </tr>
+      <tr class="severity-LOW">
+        <td class="pkg-name">libcrypto3</td>
+        <td>CVE-2026-42768</td>
+        <td class="severity">LOW</td>
+        <td class="pkg-version">3.5.6-r0</td>
+        <td>3.5.7-r0</td>
+        <td class="links" data-more-links="off">
+          <a href="https://github.com/openssl/openssl/commit/a2ca7b2d73e0ffc1eae183fe6e1741dac767cb4f">https://github.com/openssl/openssl/commit/a2ca7b2d73e0ffc1eae183fe6e1741dac767cb4f</a>
+          <a href="https://github.com/openssl/openssl/commit/bbb151a83041705d9d001ed2f9c12f5523e1b54d">https://github.com/openssl/openssl/commit/bbb151a83041705d9d001ed2f9c12f5523e1b54d</a>
+          <a href="https://github.com/openssl/openssl/commit/dd68364107a58841c0a2546812518b65d3a23abd">https://github.com/openssl/openssl/commit/dd68364107a58841c0a2546812518b65d3a23abd</a>
+          <a href="https://github.com/openssl/openssl/commit/f04b377be3d821741c86d1f4bf84dee09f3d5c3e">https://github.com/openssl/openssl/commit/f04b377be3d821741c86d1f4bf84dee09f3d5c3e</a>
+          <a href="https://openssl-library.org/news/secadv/20260609.txt">https://openssl-library.org/news/secadv/20260609.txt</a>
+          <a href="https://ubuntu.com/security/notices/USN-8414-1">https://ubuntu.com/security/notices/USN-8414-1</a>
+          <a href="https://www.cve.org/CVERecord?id=CVE-2026-42768">https://www.cve.org/CVERecord?id=CVE-2026-42768</a>
+        </td>
+      </tr>
+      <tr class="severity-LOW">
+        <td class="pkg-name">libcrypto3</td>
+        <td>CVE-2026-42769</td>
+        <td class="severity">LOW</td>
+        <td class="pkg-version">3.5.6-r0</td>
+        <td>3.5.7-r0</td>
+        <td class="links" data-more-links="off">
+          <a href="https://github.com/openssl/openssl/commit/54d0989997e5fc26057009a9782c3441ce3842fb">https://github.com/openssl/openssl/commit/54d0989997e5fc26057009a9782c3441ce3842fb</a>
+          <a href="https://github.com/openssl/openssl/commit/777b363b16fcf2153bb3ded39dc3838713667c44">https://github.com/openssl/openssl/commit/777b363b16fcf2153bb3ded39dc3838713667c44</a>
+          <a href="https://github.com/openssl/openssl/commit/d35cd473a271bf3ce7bf3d32af53217fb83ae92c">https://github.com/openssl/openssl/commit/d35cd473a271bf3ce7bf3d32af53217fb83ae92c</a>
+          <a href="https://github.com/openssl/openssl/commit/d531f21c0fe99067a66fc0ff1161ef127f9cd70b">https://github.com/openssl/openssl/commit/d531f21c0fe99067a66fc0ff1161ef127f9cd70b</a>
+          <a href="https://openssl-library.org/news/secadv/20260609.txt">https://openssl-library.org/news/secadv/20260609.txt</a>
+          <a href="https://ubuntu.com/security/notices/USN-8414-1">https://ubuntu.com/security/notices/USN-8414-1</a>
+          <a href="https://www.cve.org/CVERecord?id=CVE-2026-42769">https://www.cve.org/CVERecord?id=CVE-2026-42769</a>
+        </td>
+      </tr>
+      <tr class="severity-LOW">
+        <td class="pkg-name">libcrypto3</td>
+        <td>CVE-2026-42770</td>
+        <td class="severity">LOW</td>
+        <td class="pkg-version">3.5.6-r0</td>
+        <td>3.5.7-r0</td>
+        <td class="links" data-more-links="off">
+          <a href="https://github.com/openssl/openssl/commit/3da5a516cd2635a320ff748503db2cef7c4b0f02">https://github.com/openssl/openssl/commit/3da5a516cd2635a320ff748503db2cef7c4b0f02</a>
+          <a href="https://github.com/openssl/openssl/commit/3ddbb7ab50bd93dfc59cbe08e269a67605aeebdb">https://github.com/openssl/openssl/commit/3ddbb7ab50bd93dfc59cbe08e269a67605aeebdb</a>
+          <a href="https://github.com/openssl/openssl/commit/5f452bba2c681423d8fcffd120a19b757ee42e3c">https://github.com/openssl/openssl/commit/5f452bba2c681423d8fcffd120a19b757ee42e3c</a>
+          <a href="https://github.com/openssl/openssl/commit/7fbfde7677ed8808828bf00ff01c937ca04bdda2">https://github.com/openssl/openssl/commit/7fbfde7677ed8808828bf00ff01c937ca04bdda2</a>
+          <a href="https://github.com/openssl/openssl/commit/ca2237ab5615641b662183b077f62c08d75e8070">https://github.com/openssl/openssl/commit/ca2237ab5615641b662183b077f62c08d75e8070</a>
+          <a href="https://openssl-library.org/news/secadv/20260609.txt">https://openssl-library.org/news/secadv/20260609.txt</a>
+          <a href="https://ubuntu.com/security/notices/USN-8414-1">https://ubuntu.com/security/notices/USN-8414-1</a>
+          <a href="https://www.cve.org/CVERecord?id=CVE-2026-42770">https://www.cve.org/CVERecord?id=CVE-2026-42770</a>
+        </td>
+      </tr>
+      <tr class="severity-LOW">
+        <td class="pkg-name">libcrypto3</td>
+        <td>CVE-2026-45446</td>
+        <td class="severity">LOW</td>
+        <td class="pkg-version">3.5.6-r0</td>
+        <td>3.5.7-r0</td>
+        <td class="links" data-more-links="off">
+          <a href="https://github.com/openssl/openssl/commit/25b32cd9d41d2bc01b6abc425bb4baf2c2236fdc">https://github.com/openssl/openssl/commit/25b32cd9d41d2bc01b6abc425bb4baf2c2236fdc</a>
+          <a href="https://github.com/openssl/openssl/commit/71e2a5d263518cf5866043bd60ee4994d59e53a3">https://github.com/openssl/openssl/commit/71e2a5d263518cf5866043bd60ee4994d59e53a3</a>
+          <a href="https://github.com/openssl/openssl/commit/7fe3f33a3b3a4c487aa4dcdbc87057f66ffd2b85">https://github.com/openssl/openssl/commit/7fe3f33a3b3a4c487aa4dcdbc87057f66ffd2b85</a>
+          <a href="https://github.com/openssl/openssl/commit/daca0f48e4a69a2892a62262bad59e62a8a76598">https://github.com/openssl/openssl/commit/daca0f48e4a69a2892a62262bad59e62a8a76598</a>
+          <a href="https://github.com/openssl/openssl/commit/eec5e9bf0d867333b8495e456f5235d225798a68">https://github.com/openssl/openssl/commit/eec5e9bf0d867333b8495e456f5235d225798a68</a>
+          <a href="https://openssl-library.org/news/secadv/20260609.txt">https://openssl-library.org/news/secadv/20260609.txt</a>
+          <a href="https://ubuntu.com/security/notices/USN-8414-1">https://ubuntu.com/security/notices/USN-8414-1</a>
+          <a href="https://www.cve.org/CVERecord?id=CVE-2026-45446">https://www.cve.org/CVERecord?id=CVE-2026-45446</a>
+        </td>
+      </tr>
+      <tr class="severity-LOW">
+        <td class="pkg-name">libcrypto3</td>
+        <td>CVE-2026-7383</td>
+        <td class="severity">LOW</td>
+        <td class="pkg-version">3.5.6-r0</td>
+        <td>3.5.7-r0</td>
+        <td class="links" data-more-links="off">
+          <a href="https://github.com/openssl/openssl/commit/4f8d2bddaa2c8e06f9c33390ee1717059a6e4be6">https://github.com/openssl/openssl/commit/4f8d2bddaa2c8e06f9c33390ee1717059a6e4be6</a>
+          <a href="https://github.com/openssl/openssl/commit/80c15faaf78042bbb8654a0e234c50c381732f74">https://github.com/openssl/openssl/commit/80c15faaf78042bbb8654a0e234c50c381732f74</a>
+          <a href="https://github.com/openssl/openssl/commit/bd17511070fb39a67bfa19682affb765e706a974">https://github.com/openssl/openssl/commit/bd17511070fb39a67bfa19682affb765e706a974</a>
+          <a href="https://github.com/openssl/openssl/commit/c332adaced43bcbb85f97410597e951c11ec3083">https://github.com/openssl/openssl/commit/c332adaced43bcbb85f97410597e951c11ec3083</a>
+          <a href="https://github.com/openssl/openssl/commit/d32350ae8ef7426718f5aa9e383d4b51398ee255">https://github.com/openssl/openssl/commit/d32350ae8ef7426718f5aa9e383d4b51398ee255</a>
+          <a href="https://openssl-library.org/news/secadv/20260609.txt">https://openssl-library.org/news/secadv/20260609.txt</a>
+          <a href="https://ubuntu.com/security/notices/USN-8414-1">https://ubuntu.com/security/notices/USN-8414-1</a>
+          <a href="https://ubuntu.com/security/notices/USN-8414-2">https://ubuntu.com/security/notices/USN-8414-2</a>
+          <a href="https://www.cve.org/CVERecord?id=CVE-2026-7383">https://www.cve.org/CVERecord?id=CVE-2026-7383</a>
+        </td>
+      </tr>
+      <tr class="severity-LOW">
+        <td class="pkg-name">libcrypto3</td>
+        <td>CVE-2026-9076</td>
+        <td class="severity">LOW</td>
+        <td class="pkg-version">3.5.6-r0</td>
+        <td>3.5.7-r0</td>
+        <td class="links" data-more-links="off">
+          <a href="https://github.com/openssl/openssl/commit/05b066366842f930fadd9a6e94df98030af431bb">https://github.com/openssl/openssl/commit/05b066366842f930fadd9a6e94df98030af431bb</a>
+          <a href="https://github.com/openssl/openssl/commit/3d8d5bc1056b2f62da9fede23fedbf47e85187b0">https://github.com/openssl/openssl/commit/3d8d5bc1056b2f62da9fede23fedbf47e85187b0</a>
+          <a href="https://github.com/openssl/openssl/commit/715349a1d7c6db970e6815dafb90915f07307f98">https://github.com/openssl/openssl/commit/715349a1d7c6db970e6815dafb90915f07307f98</a>
+          <a href="https://github.com/openssl/openssl/commit/77bf00ab13f6ff5e516535432f0328ed70ec0c26">https://github.com/openssl/openssl/commit/77bf00ab13f6ff5e516535432f0328ed70ec0c26</a>
+          <a href="https://github.com/openssl/openssl/commit/eecbe330977e8d023aae1ca2d9bdbe983ef3fdc6">https://github.com/openssl/openssl/commit/eecbe330977e8d023aae1ca2d9bdbe983ef3fdc6</a>
+          <a href="https://openssl-library.org/news/secadv/20260609.txt">https://openssl-library.org/news/secadv/20260609.txt</a>
+          <a href="https://ubuntu.com/security/notices/USN-8414-1">https://ubuntu.com/security/notices/USN-8414-1</a>
+          <a href="https://ubuntu.com/security/notices/USN-8414-2">https://ubuntu.com/security/notices/USN-8414-2</a>
+          <a href="https://www.cve.org/CVERecord?id=CVE-2026-9076">https://www.cve.org/CVERecord?id=CVE-2026-9076</a>
+        </td>
+      </tr>
+      <tr class="severity-HIGH">
+        <td class="pkg-name">libssl3</td>
+        <td>CVE-2026-45447</td>
+        <td class="severity">HIGH</td>
+        <td class="pkg-version">3.5.6-r0</td>
+        <td>3.5.7-r0</td>
+        <td class="links" data-more-links="off">
+          <a href="https://github.com/openssl/openssl/commit/3aad5eb7af4de4ee0633c30a8541a54d9bbde63c">https://github.com/openssl/openssl/commit/3aad5eb7af4de4ee0633c30a8541a54d9bbde63c</a>
+          <a href="https://github.com/openssl/openssl/commit/7d4a980c62258c5910cc883936e0c8dbab4d75a8">https://github.com/openssl/openssl/commit/7d4a980c62258c5910cc883936e0c8dbab4d75a8</a>
+          <a href="https://github.com/openssl/openssl/commit/9dfd688ad2290fc5075cacbc9bf0c9a93eefed54">https://github.com/openssl/openssl/commit/9dfd688ad2290fc5075cacbc9bf0c9a93eefed54</a>
+          <a href="https://github.com/openssl/openssl/commit/a541ae8bfe849a30cc885e8780715c0f488e496c">https://github.com/openssl/openssl/commit/a541ae8bfe849a30cc885e8780715c0f488e496c</a>
+          <a href="https://github.com/openssl/openssl/commit/c505d7559da5d5f9f2c3913c6883a5562ce7273e">https://github.com/openssl/openssl/commit/c505d7559da5d5f9f2c3913c6883a5562ce7273e</a>
+          <a href="https://openssl-library.org/news/secadv/20260609.txt">https://openssl-library.org/news/secadv/20260609.txt</a>
+          <a href="https://ubuntu.com/security/notices/USN-8414-1">https://ubuntu.com/security/notices/USN-8414-1</a>
+          <a href="https://ubuntu.com/security/notices/USN-8414-2">https://ubuntu.com/security/notices/USN-8414-2</a>
+          <a href="https://www.cve.org/CVERecord?id=CVE-2026-45447">https://www.cve.org/CVERecord?id=CVE-2026-45447</a>
+        </td>
+      </tr>
+      <tr class="severity-MEDIUM">
+        <td class="pkg-name">libssl3</td>
+        <td>CVE-2026-34182</td>
+        <td class="severity">MEDIUM</td>
+        <td class="pkg-version">3.5.6-r0</td>
+        <td>3.5.7-r0</td>
+        <td class="links" data-more-links="off">
+          <a href="https://github.com/openssl/openssl/commit/03c1f4d45fb963aee7d5833390c507cd290182bc">https://github.com/openssl/openssl/commit/03c1f4d45fb963aee7d5833390c507cd290182bc</a>
+          <a href="https://github.com/openssl/openssl/commit/439ed7d2c0962ce964482727264668bf277c333f">https://github.com/openssl/openssl/commit/439ed7d2c0962ce964482727264668bf277c333f</a>
+          <a href="https://github.com/openssl/openssl/commit/7947e6a81eb8776802f159fb6762cb7fcf7e34c7">https://github.com/openssl/openssl/commit/7947e6a81eb8776802f159fb6762cb7fcf7e34c7</a>
+          <a href="https://github.com/openssl/openssl/commit/9fd97f8cfdc2c0be214998de3b2b55c8edf6c7ac">https://github.com/openssl/openssl/commit/9fd97f8cfdc2c0be214998de3b2b55c8edf6c7ac</a>
+          <a href="https://github.com/openssl/openssl/commit/d2ca86bcd43e4f17d899f347101766b6107676e0">https://github.com/openssl/openssl/commit/d2ca86bcd43e4f17d899f347101766b6107676e0</a>
+          <a href="https://openssl-library.org/news/secadv/20260609.txt">https://openssl-library.org/news/secadv/20260609.txt</a>
+          <a href="https://ubuntu.com/security/notices/USN-8414-1">https://ubuntu.com/security/notices/USN-8414-1</a>
+          <a href="https://ubuntu.com/security/notices/USN-8414-2">https://ubuntu.com/security/notices/USN-8414-2</a>
+          <a href="https://www.cve.org/CVERecord?id=CVE-2026-34182">https://www.cve.org/CVERecord?id=CVE-2026-34182</a>
+        </td>
+      </tr>
+      <tr class="severity-MEDIUM">
+        <td class="pkg-name">libssl3</td>
+        <td>CVE-2026-34183</td>
+        <td class="severity">MEDIUM</td>
+        <td class="pkg-version">3.5.6-r0</td>
+        <td>3.5.7-r0</td>
+        <td class="links" data-more-links="off">
+          <a href="https://github.com/openssl/openssl/commit/5b306efb0b3779dfdd0803b4afc9d08c91f11517">https://github.com/openssl/openssl/commit/5b306efb0b3779dfdd0803b4afc9d08c91f11517</a>
+          <a href="https://github.com/openssl/openssl/commit/7d06955ebe0ecf8adfd4c1e92018586da47ef9ac">https://github.com/openssl/openssl/commit/7d06955ebe0ecf8adfd4c1e92018586da47ef9ac</a>
+          <a href="https://github.com/openssl/openssl/commit/d2e9efbe4900a373227deb136e8665401404ffac">https://github.com/openssl/openssl/commit/d2e9efbe4900a373227deb136e8665401404ffac</a>
+          <a href="https://github.com/openssl/openssl/commit/fbaa83859c01ad64f497b757aaf51be7d05ed9eb">https://github.com/openssl/openssl/commit/fbaa83859c01ad64f497b757aaf51be7d05ed9eb</a>
+          <a href="https://openssl-library.org/news/secadv/20260609.txt">https://openssl-library.org/news/secadv/20260609.txt</a>
+          <a href="https://ubuntu.com/security/notices/USN-8414-1">https://ubuntu.com/security/notices/USN-8414-1</a>
+          <a href="https://www.cve.org/CVERecord?id=CVE-2026-34183">https://www.cve.org/CVERecord?id=CVE-2026-34183</a>
+        </td>
+      </tr>
+      <tr class="severity-MEDIUM">
+        <td class="pkg-name">libssl3</td>
+        <td>CVE-2026-42764</td>
+        <td class="severity">MEDIUM</td>
+        <td class="pkg-version">3.5.6-r0</td>
+        <td>3.5.7-r0</td>
+        <td class="links" data-more-links="off">
+          <a href="https://github.com/openssl/openssl/commit/5e3ed291b8af0b03d5d3b9e56a1da69a187e9729">https://github.com/openssl/openssl/commit/5e3ed291b8af0b03d5d3b9e56a1da69a187e9729</a>
+          <a href="https://github.com/openssl/openssl/commit/a45a0aba8095682c88ff4fc4a784892b8c6f0677">https://github.com/openssl/openssl/commit/a45a0aba8095682c88ff4fc4a784892b8c6f0677</a>
+          <a href="https://github.com/openssl/openssl/commit/bf29a458c1a231eca87e384c62b9c2553fa57a91">https://github.com/openssl/openssl/commit/bf29a458c1a231eca87e384c62b9c2553fa57a91</a>
+          <a href="https://openssl-library.org/news/secadv/20260609.txt">https://openssl-library.org/news/secadv/20260609.txt</a>
+          <a href="https://ubuntu.com/security/notices/USN-8414-1">https://ubuntu.com/security/notices/USN-8414-1</a>
+          <a href="https://www.cve.org/CVERecord?id=CVE-2026-42764">https://www.cve.org/CVERecord?id=CVE-2026-42764</a>
+        </td>
+      </tr>
+      <tr class="severity-MEDIUM">
+        <td class="pkg-name">libssl3</td>
+        <td>CVE-2026-45445</td>
+        <td class="severity">MEDIUM</td>
+        <td class="pkg-version">3.5.6-r0</td>
+        <td>3.5.7-r0</td>
+        <td class="links" data-more-links="off">
+          <a href="https://github.com/openssl/openssl/commit/323f0b6e7d530a4cb4336d50c88cb70f3ac2a451">https://github.com/openssl/openssl/commit/323f0b6e7d530a4cb4336d50c88cb70f3ac2a451</a>
+          <a href="https://github.com/openssl/openssl/commit/787a6dfba81b7b09c1e05ab31396c0cd7c36b3f7">https://github.com/openssl/openssl/commit/787a6dfba81b7b09c1e05ab31396c0cd7c36b3f7</a>
+          <a href="https://github.com/openssl/openssl/commit/7ac4715234ee72d9f3c93426a2c08554b5b771af">https://github.com/openssl/openssl/commit/7ac4715234ee72d9f3c93426a2c08554b5b771af</a>
+          <a href="https://github.com/openssl/openssl/commit/843c9b94ca9c2ed248bb30127bb4f3d7af0d607c">https://github.com/openssl/openssl/commit/843c9b94ca9c2ed248bb30127bb4f3d7af0d607c</a>
+          <a href="https://github.com/openssl/openssl/commit/983d54b5cce8d16147548ed1a37892d1720bbab6">https://github.com/openssl/openssl/commit/983d54b5cce8d16147548ed1a37892d1720bbab6</a>
+          <a href="https://openssl-library.org/news/secadv/20260609.txt">https://openssl-library.org/news/secadv/20260609.txt</a>
+          <a href="https://ubuntu.com/security/notices/USN-8414-1">https://ubuntu.com/security/notices/USN-8414-1</a>
+          <a href="https://www.cve.org/CVERecord?id=CVE-2026-45445">https://www.cve.org/CVERecord?id=CVE-2026-45445</a>
+        </td>
+      </tr>
+      <tr class="severity-LOW">
+        <td class="pkg-name">libssl3</td>
+        <td>CVE-2026-34180</td>
+        <td class="severity">LOW</td>
+        <td class="pkg-version">3.5.6-r0</td>
+        <td>3.5.7-r0</td>
+        <td class="links" data-more-links="off">
+          <a href="https://github.com/openssl/openssl/commit/1c6908e4fa5fa568752221d8eaf561a809751e5d">https://github.com/openssl/openssl/commit/1c6908e4fa5fa568752221d8eaf561a809751e5d</a>
+          <a href="https://github.com/openssl/openssl/commit/cbe418ae978539cf14a398a207dba834c0e93e83">https://github.com/openssl/openssl/commit/cbe418ae978539cf14a398a207dba834c0e93e83</a>
+          <a href="https://github.com/openssl/openssl/commit/d93853c42110d6319e3df07842b488cb9f7ac5ff">https://github.com/openssl/openssl/commit/d93853c42110d6319e3df07842b488cb9f7ac5ff</a>
+          <a href="https://github.com/openssl/openssl/commit/da5d62af75f69d6fbf7803743d7c56ac75461e43">https://github.com/openssl/openssl/commit/da5d62af75f69d6fbf7803743d7c56ac75461e43</a>
+          <a href="https://github.com/openssl/openssl/commit/f696c73c3e61b8c502d040af62e690c060908a16">https://github.com/openssl/openssl/commit/f696c73c3e61b8c502d040af62e690c060908a16</a>
+          <a href="https://openssl-library.org/news/secadv/20260609.txt">https://openssl-library.org/news/secadv/20260609.txt</a>
+          <a href="https://ubuntu.com/security/notices/USN-8414-1">https://ubuntu.com/security/notices/USN-8414-1</a>
+          <a href="https://ubuntu.com/security/notices/USN-8414-2">https://ubuntu.com/security/notices/USN-8414-2</a>
+          <a href="https://www.cve.org/CVERecord?id=CVE-2026-34180">https://www.cve.org/CVERecord?id=CVE-2026-34180</a>
+        </td>
+      </tr>
+      <tr class="severity-LOW">
+        <td class="pkg-name">libssl3</td>
+        <td>CVE-2026-34181</td>
+        <td class="severity">LOW</td>
+        <td class="pkg-version">3.5.6-r0</td>
+        <td>3.5.7-r0</td>
+        <td class="links" data-more-links="off">
+          <a href="https://github.com/openssl/openssl/commit/0300eb9ddce7a0895bf301a4b0c03a9da2313a0f">https://github.com/openssl/openssl/commit/0300eb9ddce7a0895bf301a4b0c03a9da2313a0f</a>
+          <a href="https://github.com/openssl/openssl/commit/79eb76a937e474bb7610a0a3dc57131dc8dc6610">https://github.com/openssl/openssl/commit/79eb76a937e474bb7610a0a3dc57131dc8dc6610</a>
+          <a href="https://github.com/openssl/openssl/commit/85dcbb3abaa4878af5c8fbbe11bce708fcf984a7">https://github.com/openssl/openssl/commit/85dcbb3abaa4878af5c8fbbe11bce708fcf984a7</a>
+          <a href="https://github.com/openssl/openssl/commit/ec36f2417c4ddd8cabce4b4a60a3d7a7365f2d81">https://github.com/openssl/openssl/commit/ec36f2417c4ddd8cabce4b4a60a3d7a7365f2d81</a>
+          <a href="https://openssl-library.org/news/secadv/20260609.txt">https://openssl-library.org/news/secadv/20260609.txt</a>
+          <a href="https://ubuntu.com/security/notices/USN-8414-1">https://ubuntu.com/security/notices/USN-8414-1</a>
+          <a href="https://www.cve.org/CVERecord?id=CVE-2026-34181">https://www.cve.org/CVERecord?id=CVE-2026-34181</a>
+        </td>
+      </tr>
+      <tr class="severity-LOW">
+        <td class="pkg-name">libssl3</td>
+        <td>CVE-2026-42766</td>
+        <td class="severity">LOW</td>
+        <td class="pkg-version">3.5.6-r0</td>
+        <td>3.5.7-r0</td>
+        <td class="links" data-more-links="off">
+          <a href="https://github.com/openssl/openssl/commit/056d06c1918fafbb98c1c85a02e4c47cc4e199ce">https://github.com/openssl/openssl/commit/056d06c1918fafbb98c1c85a02e4c47cc4e199ce</a>
+          <a href="https://github.com/openssl/openssl/commit/12bc26ffb3a2be728c9b86e1cae277de5b33dfa4">https://github.com/openssl/openssl/commit/12bc26ffb3a2be728c9b86e1cae277de5b33dfa4</a>
+          <a href="https://github.com/openssl/openssl/commit/3ff64913615d648cfbb6a6f1cf5529ae7ea829d7">https://github.com/openssl/openssl/commit/3ff64913615d648cfbb6a6f1cf5529ae7ea829d7</a>
+          <a href="https://github.com/openssl/openssl/commit/ab52d88cb5374876d59aee3c91f9e4ccce2b7ce4">https://github.com/openssl/openssl/commit/ab52d88cb5374876d59aee3c91f9e4ccce2b7ce4</a>
+          <a href="https://github.com/openssl/openssl/commit/da26f368732b83e40e9d356fe61c3d3aaab6d2e8">https://github.com/openssl/openssl/commit/da26f368732b83e40e9d356fe61c3d3aaab6d2e8</a>
+          <a href="https://openssl-library.org/news/secadv/20260609.txt">https://openssl-library.org/news/secadv/20260609.txt</a>
+          <a href="https://ubuntu.com/security/notices/USN-8414-1">https://ubuntu.com/security/notices/USN-8414-1</a>
+          <a href="https://ubuntu.com/security/notices/USN-8414-2">https://ubuntu.com/security/notices/USN-8414-2</a>
+          <a href="https://www.cve.org/CVERecord?id=CVE-2026-42766">https://www.cve.org/CVERecord?id=CVE-2026-42766</a>
+        </td>
+      </tr>
+      <tr class="severity-LOW">
+        <td class="pkg-name">libssl3</td>
+        <td>CVE-2026-42767</td>
+        <td class="severity">LOW</td>
+        <td class="pkg-version">3.5.6-r0</td>
+        <td>3.5.7-r0</td>
+        <td class="links" data-more-links="off">
+          <a href="https://github.com/openssl/openssl/commit/61a86a8cd73546c9fea916f3d304c1293e05c046">https://github.com/openssl/openssl/commit/61a86a8cd73546c9fea916f3d304c1293e05c046</a>
+          <a href="https://github.com/openssl/openssl/commit/665d5254083affde9982efca7c41dd01cacc8774">https://github.com/openssl/openssl/commit/665d5254083affde9982efca7c41dd01cacc8774</a>
+          <a href="https://github.com/openssl/openssl/commit/810b722f772652ad48042bcc7ab07e3414b11d0f">https://github.com/openssl/openssl/commit/810b722f772652ad48042bcc7ab07e3414b11d0f</a>
+          <a href="https://github.com/openssl/openssl/commit/b90ff3b1bd33b1c18e6a09936d097c2eddef8873">https://github.com/openssl/openssl/commit/b90ff3b1bd33b1c18e6a09936d097c2eddef8873</a>
+          <a href="https://github.com/openssl/openssl/commit/e6f912907fc2ec82a0fd07aae55172c5e5e3d90d">https://github.com/openssl/openssl/commit/e6f912907fc2ec82a0fd07aae55172c5e5e3d90d</a>
+          <a href="https://openssl-library.org/news/secadv/20260609.txt">https://openssl-library.org/news/secadv/20260609.txt</a>
+          <a href="https://ubuntu.com/security/notices/USN-8414-1">https://ubuntu.com/security/notices/USN-8414-1</a>
+          <a href="https://www.cve.org/CVERecord?id=CVE-2026-42767">https://www.cve.org/CVERecord?id=CVE-2026-42767</a>
+        </td>
+      </tr>
+      <tr class="severity-LOW">
+        <td class="pkg-name">libssl3</td>
+        <td>CVE-2026-42768</td>
+        <td class="severity">LOW</td>
+        <td class="pkg-version">3.5.6-r0</td>
+        <td>3.5.7-r0</td>
+        <td class="links" data-more-links="off">
+          <a href="https://github.com/openssl/openssl/commit/a2ca7b2d73e0ffc1eae183fe6e1741dac767cb4f">https://github.com/openssl/openssl/commit/a2ca7b2d73e0ffc1eae183fe6e1741dac767cb4f</a>
+          <a href="https://github.com/openssl/openssl/commit/bbb151a83041705d9d001ed2f9c12f5523e1b54d">https://github.com/openssl/openssl/commit/bbb151a83041705d9d001ed2f9c12f5523e1b54d</a>
+          <a href="https://github.com/openssl/openssl/commit/dd68364107a58841c0a2546812518b65d3a23abd">https://github.com/openssl/openssl/commit/dd68364107a58841c0a2546812518b65d3a23abd</a>
+          <a href="https://github.com/openssl/openssl/commit/f04b377be3d821741c86d1f4bf84dee09f3d5c3e">https://github.com/openssl/openssl/commit/f04b377be3d821741c86d1f4bf84dee09f3d5c3e</a>
+          <a href="https://openssl-library.org/news/secadv/20260609.txt">https://openssl-library.org/news/secadv/20260609.txt</a>
+          <a href="https://ubuntu.com/security/notices/USN-8414-1">https://ubuntu.com/security/notices/USN-8414-1</a>
+          <a href="https://www.cve.org/CVERecord?id=CVE-2026-42768">https://www.cve.org/CVERecord?id=CVE-2026-42768</a>
+        </td>
+      </tr>
+      <tr class="severity-LOW">
+        <td class="pkg-name">libssl3</td>
+        <td>CVE-2026-42769</td>
+        <td class="severity">LOW</td>
+        <td class="pkg-version">3.5.6-r0</td>
+        <td>3.5.7-r0</td>
+        <td class="links" data-more-links="off">
+          <a href="https://github.com/openssl/openssl/commit/54d0989997e5fc26057009a9782c3441ce3842fb">https://github.com/openssl/openssl/commit/54d0989997e5fc26057009a9782c3441ce3842fb</a>
+          <a href="https://github.com/openssl/openssl/commit/777b363b16fcf2153bb3ded39dc3838713667c44">https://github.com/openssl/openssl/commit/777b363b16fcf2153bb3ded39dc3838713667c44</a>
+          <a href="https://github.com/openssl/openssl/commit/d35cd473a271bf3ce7bf3d32af53217fb83ae92c">https://github.com/openssl/openssl/commit/d35cd473a271bf3ce7bf3d32af53217fb83ae92c</a>
+          <a href="https://github.com/openssl/openssl/commit/d531f21c0fe99067a66fc0ff1161ef127f9cd70b">https://github.com/openssl/openssl/commit/d531f21c0fe99067a66fc0ff1161ef127f9cd70b</a>
+          <a href="https://openssl-library.org/news/secadv/20260609.txt">https://openssl-library.org/news/secadv/20260609.txt</a>
+          <a href="https://ubuntu.com/security/notices/USN-8414-1">https://ubuntu.com/security/notices/USN-8414-1</a>
+          <a href="https://www.cve.org/CVERecord?id=CVE-2026-42769">https://www.cve.org/CVERecord?id=CVE-2026-42769</a>
+        </td>
+      </tr>
+      <tr class="severity-LOW">
+        <td class="pkg-name">libssl3</td>
+        <td>CVE-2026-42770</td>
+        <td class="severity">LOW</td>
+        <td class="pkg-version">3.5.6-r0</td>
+        <td>3.5.7-r0</td>
+        <td class="links" data-more-links="off">
+          <a href="https://github.com/openssl/openssl/commit/3da5a516cd2635a320ff748503db2cef7c4b0f02">https://github.com/openssl/openssl/commit/3da5a516cd2635a320ff748503db2cef7c4b0f02</a>
+          <a href="https://github.com/openssl/openssl/commit/3ddbb7ab50bd93dfc59cbe08e269a67605aeebdb">https://github.com/openssl/openssl/commit/3ddbb7ab50bd93dfc59cbe08e269a67605aeebdb</a>
+          <a href="https://github.com/openssl/openssl/commit/5f452bba2c681423d8fcffd120a19b757ee42e3c">https://github.com/openssl/openssl/commit/5f452bba2c681423d8fcffd120a19b757ee42e3c</a>
+          <a href="https://github.com/openssl/openssl/commit/7fbfde7677ed8808828bf00ff01c937ca04bdda2">https://github.com/openssl/openssl/commit/7fbfde7677ed8808828bf00ff01c937ca04bdda2</a>
+          <a href="https://github.com/openssl/openssl/commit/ca2237ab5615641b662183b077f62c08d75e8070">https://github.com/openssl/openssl/commit/ca2237ab5615641b662183b077f62c08d75e8070</a>
+          <a href="https://openssl-library.org/news/secadv/20260609.txt">https://openssl-library.org/news/secadv/20260609.txt</a>
+          <a href="https://ubuntu.com/security/notices/USN-8414-1">https://ubuntu.com/security/notices/USN-8414-1</a>
+          <a href="https://www.cve.org/CVERecord?id=CVE-2026-42770">https://www.cve.org/CVERecord?id=CVE-2026-42770</a>
+        </td>
+      </tr>
+      <tr class="severity-LOW">
+        <td class="pkg-name">libssl3</td>
+        <td>CVE-2026-45446</td>
+        <td class="severity">LOW</td>
+        <td class="pkg-version">3.5.6-r0</td>
+        <td>3.5.7-r0</td>
+        <td class="links" data-more-links="off">
+          <a href="https://github.com/openssl/openssl/commit/25b32cd9d41d2bc01b6abc425bb4baf2c2236fdc">https://github.com/openssl/openssl/commit/25b32cd9d41d2bc01b6abc425bb4baf2c2236fdc</a>
+          <a href="https://github.com/openssl/openssl/commit/71e2a5d263518cf5866043bd60ee4994d59e53a3">https://github.com/openssl/openssl/commit/71e2a5d263518cf5866043bd60ee4994d59e53a3</a>
+          <a href="https://github.com/openssl/openssl/commit/7fe3f33a3b3a4c487aa4dcdbc87057f66ffd2b85">https://github.com/openssl/openssl/commit/7fe3f33a3b3a4c487aa4dcdbc87057f66ffd2b85</a>
+          <a href="https://github.com/openssl/openssl/commit/daca0f48e4a69a2892a62262bad59e62a8a76598">https://github.com/openssl/openssl/commit/daca0f48e4a69a2892a62262bad59e62a8a76598</a>
+          <a href="https://github.com/openssl/openssl/commit/eec5e9bf0d867333b8495e456f5235d225798a68">https://github.com/openssl/openssl/commit/eec5e9bf0d867333b8495e456f5235d225798a68</a>
+          <a href="https://openssl-library.org/news/secadv/20260609.txt">https://openssl-library.org/news/secadv/20260609.txt</a>
+          <a href="https://ubuntu.com/security/notices/USN-8414-1">https://ubuntu.com/security/notices/USN-8414-1</a>
+          <a href="https://www.cve.org/CVERecord?id=CVE-2026-45446">https://www.cve.org/CVERecord?id=CVE-2026-45446</a>
+        </td>
+      </tr>
+      <tr class="severity-LOW">
+        <td class="pkg-name">libssl3</td>
+        <td>CVE-2026-7383</td>
+        <td class="severity">LOW</td>
+        <td class="pkg-version">3.5.6-r0</td>
+        <td>3.5.7-r0</td>
+        <td class="links" data-more-links="off">
+          <a href="https://github.com/openssl/openssl/commit/4f8d2bddaa2c8e06f9c33390ee1717059a6e4be6">https://github.com/openssl/openssl/commit/4f8d2bddaa2c8e06f9c33390ee1717059a6e4be6</a>
+          <a href="https://github.com/openssl/openssl/commit/80c15faaf78042bbb8654a0e234c50c381732f74">https://github.com/openssl/openssl/commit/80c15faaf78042bbb8654a0e234c50c381732f74</a>
+          <a href="https://github.com/openssl/openssl/commit/bd17511070fb39a67bfa19682affb765e706a974">https://github.com/openssl/openssl/commit/bd17511070fb39a67bfa19682affb765e706a974</a>
+          <a href="https://github.com/openssl/openssl/commit/c332adaced43bcbb85f97410597e951c11ec3083">https://github.com/openssl/openssl/commit/c332adaced43bcbb85f97410597e951c11ec3083</a>
+          <a href="https://github.com/openssl/openssl/commit/d32350ae8ef7426718f5aa9e383d4b51398ee255">https://github.com/openssl/openssl/commit/d32350ae8ef7426718f5aa9e383d4b51398ee255</a>
+          <a href="https://openssl-library.org/news/secadv/20260609.txt">https://openssl-library.org/news/secadv/20260609.txt</a>
+          <a href="https://ubuntu.com/security/notices/USN-8414-1">https://ubuntu.com/security/notices/USN-8414-1</a>
+          <a href="https://ubuntu.com/security/notices/USN-8414-2">https://ubuntu.com/security/notices/USN-8414-2</a>
+          <a href="https://www.cve.org/CVERecord?id=CVE-2026-7383">https://www.cve.org/CVERecord?id=CVE-2026-7383</a>
+        </td>
+      </tr>
+      <tr class="severity-LOW">
+        <td class="pkg-name">libssl3</td>
+        <td>CVE-2026-9076</td>
+        <td class="severity">LOW</td>
+        <td class="pkg-version">3.5.6-r0</td>
+        <td>3.5.7-r0</td>
+        <td class="links" data-more-links="off">
+          <a href="https://github.com/openssl/openssl/commit/05b066366842f930fadd9a6e94df98030af431bb">https://github.com/openssl/openssl/commit/05b066366842f930fadd9a6e94df98030af431bb</a>
+          <a href="https://github.com/openssl/openssl/commit/3d8d5bc1056b2f62da9fede23fedbf47e85187b0">https://github.com/openssl/openssl/commit/3d8d5bc1056b2f62da9fede23fedbf47e85187b0</a>
+          <a href="https://github.com/openssl/openssl/commit/715349a1d7c6db970e6815dafb90915f07307f98">https://github.com/openssl/openssl/commit/715349a1d7c6db970e6815dafb90915f07307f98</a>
+          <a href="https://github.com/openssl/openssl/commit/77bf00ab13f6ff5e516535432f0328ed70ec0c26">https://github.com/openssl/openssl/commit/77bf00ab13f6ff5e516535432f0328ed70ec0c26</a>
+          <a href="https://github.com/openssl/openssl/commit/eecbe330977e8d023aae1ca2d9bdbe983ef3fdc6">https://github.com/openssl/openssl/commit/eecbe330977e8d023aae1ca2d9bdbe983ef3fdc6</a>
+          <a href="https://openssl-library.org/news/secadv/20260609.txt">https://openssl-library.org/news/secadv/20260609.txt</a>
+          <a href="https://ubuntu.com/security/notices/USN-8414-1">https://ubuntu.com/security/notices/USN-8414-1</a>
+          <a href="https://ubuntu.com/security/notices/USN-8414-2">https://ubuntu.com/security/notices/USN-8414-2</a>
+          <a href="https://www.cve.org/CVERecord?id=CVE-2026-9076">https://www.cve.org/CVERecord?id=CVE-2026-9076</a>
+        </td>
+      </tr>
+      <tr><th colspan="6">No Misconfigurations found</th></tr>
+      <tr class="group-header"><th colspan="6">node-pkg</th></tr>
+      <tr class="sub-header">
+        <th>Package</th>
+        <th>Vulnerability ID</th>
+        <th>Severity</th>
+        <th>Installed Version</th>
+        <th>Fixed Version</th>
+        <th>Links</th>
+      </tr>
+      <tr class="severity-MEDIUM">
+        <td class="pkg-name">brace-expansion</td>
+        <td>CVE-2026-33750</td>
+        <td class="severity">MEDIUM</td>
+        <td class="pkg-version">2.0.2</td>
+        <td>5.0.5, 3.0.2, 2.0.3, 1.1.13</td>
+        <td class="links" data-more-links="off">
+          <a href="https://access.redhat.com/security/cve/CVE-2026-33750">https://access.redhat.com/security/cve/CVE-2026-33750</a>
+          <a href="https://github.com/juliangruber/brace-expansion">https://github.com/juliangruber/brace-expansion</a>
+          <a href="https://github.com/juliangruber/brace-expansion/blob/daa71bcb4a30a2df9bcb7f7b8daaf2ab30e5794a/src/index.ts#L107-L113">https://github.com/juliangruber/brace-expansion/blob/daa71bcb4a30a2df9bcb7f7b8daaf2ab30e5794a/src/index.ts#L107-L113</a>
+          <a href="https://github.com/juliangruber/brace-expansion/blob/daa71bcb4a30a2df9bcb7f7b8daaf2ab30e5794a/src/index.ts#L184">https://github.com/juliangruber/brace-expansion/blob/daa71bcb4a30a2df9bcb7f7b8daaf2ab30e5794a/src/index.ts#L184</a>
+          <a href="https://github.com/juliangruber/brace-expansion/commit/311ac0d54994158c0a384e286a7d6cbb17ee8ed5">https://github.com/juliangruber/brace-expansion/commit/311ac0d54994158c0a384e286a7d6cbb17ee8ed5</a>
+          <a href="https://github.com/juliangruber/brace-expansion/commit/7fd684f89fdde3549563d0a6522226a9189472a2">https://github.com/juliangruber/brace-expansion/commit/7fd684f89fdde3549563d0a6522226a9189472a2</a>
+          <a href="https://github.com/juliangruber/brace-expansion/commit/b9cacd9e55e7a1fa588fe4b7bb1159d52f1d902a">https://github.com/juliangruber/brace-expansion/commit/b9cacd9e55e7a1fa588fe4b7bb1159d52f1d902a</a>
+          <a href="https://github.com/juliangruber/brace-expansion/issues/98">https://github.com/juliangruber/brace-expansion/issues/98</a>
+          <a href="https://github.com/juliangruber/brace-expansion/pull/95">https://github.com/juliangruber/brace-expansion/pull/95</a>
+          <a href="https://github.com/juliangruber/brace-expansion/pull/96">https://github.com/juliangruber/brace-expansion/pull/96</a>
+          <a href="https://github.com/juliangruber/brace-expansion/pull/97">https://github.com/juliangruber/brace-expansion/pull/97</a>
+          <a href="https://github.com/juliangruber/brace-expansion/security/advisories/GHSA-f886-m6hf-6m8v">https://github.com/juliangruber/brace-expansion/security/advisories/GHSA-f886-m6hf-6m8v</a>
+          <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-33750">https://nvd.nist.gov/vuln/detail/CVE-2026-33750</a>
+          <a href="https://www.cve.org/CVERecord?id=CVE-2026-33750">https://www.cve.org/CVERecord?id=CVE-2026-33750</a>
+        </td>
+      </tr>
+      <tr class="severity-MEDIUM">
+        <td class="pkg-name">brace-expansion</td>
+        <td>CVE-2026-45149</td>
+        <td class="severity">MEDIUM</td>
+        <td class="pkg-version">5.0.5</td>
+        <td>5.0.6</td>
+        <td class="links" data-more-links="off">
+          <a href="https://github.com/juliangruber/brace-expansion">https://github.com/juliangruber/brace-expansion</a>
+          <a href="https://github.com/juliangruber/brace-expansion/commit/c0b095bdc52bc4c36dc88deddbadabc49f8371e5">https://github.com/juliangruber/brace-expansion/commit/c0b095bdc52bc4c36dc88deddbadabc49f8371e5</a>
+          <a href="https://github.com/juliangruber/brace-expansion/security/advisories/GHSA-jxxr-4gwj-5jf2">https://github.com/juliangruber/brace-expansion/security/advisories/GHSA-jxxr-4gwj-5jf2</a>
+          <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-45149">https://nvd.nist.gov/vuln/detail/CVE-2026-45149</a>
+        </td>
+      </tr>
+      <tr class="severity-MEDIUM">
+        <td class="pkg-name">ip-address</td>
+        <td>CVE-2026-42338</td>
+        <td class="severity">MEDIUM</td>
+        <td class="pkg-version">10.1.0</td>
+        <td>10.1.1</td>
+        <td class="links" data-more-links="off">
+          <a href="https://github.com/beaugunderson/ip-address">https://github.com/beaugunderson/ip-address</a>
+          <a href="https://github.com/beaugunderson/ip-address/security/advisories/GHSA-v2v4-37r5-5v8g">https://github.com/beaugunderson/ip-address/security/advisories/GHSA-v2v4-37r5-5v8g</a>
+          <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-42338">https://nvd.nist.gov/vuln/detail/CVE-2026-42338</a>
+        </td>
+      </tr>
+      <tr class="severity-HIGH">
+        <td class="pkg-name">picomatch</td>
+        <td>CVE-2026-33671</td>
+        <td class="severity">HIGH</td>
+        <td class="pkg-version">4.0.3</td>
+        <td>4.0.4, 3.0.2, 2.3.2</td>
+        <td class="links" data-more-links="off">
+          <a href="https://access.redhat.com/security/cve/CVE-2026-33671">https://access.redhat.com/security/cve/CVE-2026-33671</a>
+          <a href="https://github.com/micromatch/picomatch">https://github.com/micromatch/picomatch</a>
+          <a href="https://github.com/micromatch/picomatch/commit/5eceecd27543b8e056b9307d69e105ea03618a7d">https://github.com/micromatch/picomatch/commit/5eceecd27543b8e056b9307d69e105ea03618a7d</a>
+          <a href="https://github.com/micromatch/picomatch/security/advisories/GHSA-c2c7-rcm5-vvqj">https://github.com/micromatch/picomatch/security/advisories/GHSA-c2c7-rcm5-vvqj</a>
+          <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-33671">https://nvd.nist.gov/vuln/detail/CVE-2026-33671</a>
+          <a href="https://www.cve.org/CVERecord?id=CVE-2026-33671">https://www.cve.org/CVERecord?id=CVE-2026-33671</a>
+        </td>
+      </tr>
+      <tr class="severity-MEDIUM">
+        <td class="pkg-name">picomatch</td>
+        <td>CVE-2026-33672</td>
+        <td class="severity">MEDIUM</td>
+        <td class="pkg-version">4.0.3</td>
+        <td>4.0.4, 3.0.2, 2.3.2</td>
+        <td class="links" data-more-links="off">
+          <a href="https://access.redhat.com/security/cve/CVE-2026-33672">https://access.redhat.com/security/cve/CVE-2026-33672</a>
+          <a href="https://github.com/micromatch/picomatch">https://github.com/micromatch/picomatch</a>
+          <a href="https://github.com/micromatch/picomatch/commit/4516eb521f13a46b2fe1a1d2c9ef6b20ddc0e903">https://github.com/micromatch/picomatch/commit/4516eb521f13a46b2fe1a1d2c9ef6b20ddc0e903</a>
+          <a href="https://github.com/micromatch/picomatch/security/advisories/GHSA-3v7f-55p6-f55p">https://github.com/micromatch/picomatch/security/advisories/GHSA-3v7f-55p6-f55p</a>
+          <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-33672">https://nvd.nist.gov/vuln/detail/CVE-2026-33672</a>
+          <a href="https://www.cve.org/CVERecord?id=CVE-2026-33672">https://www.cve.org/CVERecord?id=CVE-2026-33672</a>
+        </td>
+      </tr>
+      <tr><th colspan="6">No Misconfigurations found</th></tr>
+    </table>
+  </body>
+</html>

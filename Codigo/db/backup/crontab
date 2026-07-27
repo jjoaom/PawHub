@@ -1,0 +1,2 @@
+# Crontab para rotação de backup automático
+0 0 * * * /usr/local/bin/backup.sh > /proc/1/fd/1 2>&1

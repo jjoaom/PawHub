@@ -1,0 +1,2 @@
+export const fallbackAnimalImage =
+  "data:image/svg+xml;utf8,<svg viewBox='0 0 512 512'><rect width='512' height='512' rx='96' fill='%23eaf2f8'/><circle cx='256' cy='200' r='86' fill='%23cbd5e1'/><path d='M108 428c28-72 96-110 148-110s120 38 148 110' fill='%23cbd5e1'/></svg>";

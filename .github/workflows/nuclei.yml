@@ -1,0 +1,76 @@
+# Workflow desativado devido a configurações do organizador do repositório
+# O processo será rodado localmente através de /Codigo/scripts
+name: Nuclei
+
+on:
+  pull_request:
+    branches: ["main"]
+    paths:
+      - 'Codigo/backend/**'
+      - 'Codiogo/frontend/**'
+      - 'docker-compose*.yml'
+      - '.github/workflows/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dast:
+    name: Nuclei
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+      actions: read
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Start application
+        run: docker compose -f Codigo/scripts/docker-compose.ci.yml up -d
+        env:
+          SPRING_PROFILES_ACTIVE: ci
+
+      - name: Wait for backend
+        run: |
+          for i in {1..60}; do
+            if curl -sf -u ci_user:ci_password http://localhost:8080/actuator/health; then
+              echo "Backend is up!"
+              break
+            fi
+            echo "Waiting for backend... ($i/60)"
+            sleep 3
+          done
+
+      - name: Nuclei Scan
+        id: nuclei_scan
+        uses: projectdiscovery/nuclei-action@v3
+        with:
+          version: latest
+          config: |
+            target:
+              - http://localhost:8080
+            tags:
+              - spring
+              - actuator
+              - exposure
+              - misconfig
+              - cve
+            severity:
+              - medium
+              - high
+              - critical
+            sarif-export: nuclei-results.sarif
+
+      - name: Upload Nuclei SARIF
+        uses: github/codeql-action/upload-sarif@v4
+        if: steps.nuclei_scan.outputs.sarif_exists == 'true'
+        with:
+          sarif_file: nuclei-results.sarif
+          category: nuclei
+
+      - name: Teardown
+        if: always()
+        run: docker compose -f Codigo/scripts/docker-compose.ci.yml down

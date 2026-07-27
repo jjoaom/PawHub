@@ -1,0 +1,32 @@
+cff-version: 1.0.1
+message: Please cite this software using these metadata.
+title: PetCare
+authors:
+  - family-names: Coelho
+    given-names: Gabriel dos Santos Silva
+  - family-names: Almeida
+    given-names: Luiz Gustavo Fagundes
+  - family-names: Gonçalves
+    given-names: João Marcos de Aquino
+  - family-names: Nogueira
+    given-names: João Victor dos Santos
+  - family-names: Ramiro
+    given-names: Rayssa Pierre da Silva
+  - name-suffix: Professor
+    affiliation: PUC Minas
+    family-names: Cardoso
+    given-names: Leonardo Vilela
+  - name-suffix: Professor
+    affiliation: PUC Minas
+    family-names: Nhimi
+    given-names: Filipe Torio Lopes Ruas
+keywords:
+  - animal welfare
+  - veterinary records
+  - mobile application
+  - animal rescue
+  - sustainability
+repository-code: http://github.com/ICEI-PUC-Minas-PMGES-TI/pmg-es-2026-1-ti4-3170100-petcare/
+license: CC-BY-4.0
+version: 1.0.0
+date-released: 2022-07-14

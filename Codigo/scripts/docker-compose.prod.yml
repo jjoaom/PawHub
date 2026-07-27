@@ -1,0 +1,84 @@
+services:
+
+  mysql:
+    build: ../db
+    container_name: mysql-db
+    restart: unless-stopped
+    env_file:
+      - ../db/.env
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ../db/my.cnf.prod:/etc/mysql/conf.d/my.cnf:ro
+    networks:
+      - backend-net
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${MYSQL_ROOT_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  db-backup:
+    build: ../db/backup
+    container_name: mysql-backup
+    restart: unless-stopped
+    env_file:
+      - ../db/.env
+    environment:
+      BACKUP_DIR: /backups
+      MYSQL_HOST: mysql-db
+      RETENTION_DAYS: 30
+    volumes:
+      - db-backups:/backups
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - backend-net
+
+  backend:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile.prod
+    container_name: springboot-backend
+    restart: unless-stopped
+    env_file:
+      - ../backend/.env
+      - ../backend/.env.prod
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - backend-net
+
+  frontend:
+    build:
+      context: ../frontend
+      dockerfile: Dockerfile.prod
+    container_name: caddy-frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - caddy-data:/data
+      - caddy-config:/config
+      - ../frontend/Caddyfile.prod:/etc/caddy/Caddyfile
+    depends_on:
+      - backend
+    networks:
+      - backend-net
+
+volumes:
+  mysql-data:
+    driver: local
+  caddy-data:
+    driver: local
+  caddy-config:
+    driver: local
+  db-backups:
+    driver: local
+
+networks:
+  backend-net:
+    driver: bridge

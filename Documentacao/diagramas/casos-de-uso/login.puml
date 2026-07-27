@@ -1,0 +1,73 @@
+@startuml
+left to right direction
+
+actor Usuario
+actor Admin
+
+Admin --|> Usuario
+
+rectangle PetCare {
+
+note top
+Todos os casos de uso exigem autenticação prévia
+end note
+
+Usuario --> (Login)
+
+
+rectangle "Gestão de Pets"{
+Usuario --> (Criar Pet)
+Usuario --> (Visualizar Pet)
+Usuario --> (Atualizar Pet)
+Usuario --> (Remover Pet)
+}
+
+rectangle "Gestão de Vacinas"{
+Usuario --> (Criar Vacina)
+Usuario --> (Visualizar Vacina)
+Usuario --> (Atualizar Vacina)
+Usuario --> (Remover Vacina)
+}
+
+rectangle "Gestão de Medicamentos"{
+Usuario --> (Criar Medicamento)
+Usuario --> (Visualizar Medicamento)
+Usuario --> (Atualizar Medicamento)
+Usuario --> (Remover Medicamento)
+}
+
+rectangle "Gestão de Procedimentos"{
+Usuario --> (Criar Procedimento)
+Usuario --> (Visualizar Procedimento)
+Usuario --> (Atualizar Procedimento)
+Usuario --> (Remover Procedimento)
+}
+
+rectangle "Prontuário do Animal" {
+Usuario --> (Visualizar Prontuário)
+Usuario --> (Gerar Relatórios)
+}
+
+
+rectangle "Gestão de Usuários" {
+Admin --> (Criar Usuario)
+Admin --> (Atualizar Usuario)
+Admin --> (Remover Usuario)
+Admin --> (Associar Perfil ao Usuario)
+Admin --> (Associar Permissao ao Usuario)
+}
+
+rectangle "Gestão de Perfis" {
+Admin --> (Criar Perfil)
+Admin --> (Atualizar Perfil)
+Admin --> (Remover Perfil)
+Admin --> (Associar Permissoes ao Perfil)
+}
+
+rectangle "Gestão de Permissões" {
+Admin --> (Criar Permissao)
+Admin --> (Listar Permissoes)
+}
+
+}
+@enduml

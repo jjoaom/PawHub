@@ -1,0 +1,231 @@
+.container {
+  padding-bottom: 32px;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  padding: 20px 0 16px;
+}
+
+.avatarWrapper {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 3px solid var(--color-animal);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--color-animal) 25%, transparent);
+  overflow: hidden;
+  display: inline-block;
+  padding: 0;
+  margin: 0;
+  background: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.avatarWrapper:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--color-animal) 35%, transparent);
+}
+
+.avatarWrapper:active {
+  transform: scale(0.97);
+}
+
+.avatarWrapper:focus-visible {
+  outline: 2px solid var(--color-animal);
+  outline-offset: 3px;
+}
+
+.avatarImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.avatarSkeleton {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f1f5f9;
+}
+
+.avatarOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.45);
+  color: #fff;
+  font-size: 1.1rem;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.avatarWrapper:hover .avatarOverlay,
+.avatarWrapper:focus-visible .avatarOverlay {
+  opacity: 1;
+}
+
+.name {
+  margin: 12px 0 6px;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--color-text, #1e293b);
+}
+
+.statusBadge {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 99px;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+/* Card de dados */
+.card {
+  background: var(--color-surface, #fff);
+  border-radius: 16px;
+  padding: 0 16px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  border: 1px solid var(--color-divider, #e2e8f0);
+}
+
+.field {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--color-divider, #e2e8f0);
+}
+
+.field:last-child {
+  border-bottom: none;
+}
+
+.fieldIcon {
+  font-size: 18px;
+  color: var(--color-animal);
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.fieldLabel {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--color-text-muted, #64748b);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.fieldValue {
+  margin: 3px 0 0;
+  font-size: 0.97rem;
+  color: var(--color-text, #1e293b);
+  font-weight: 500;
+}
+
+/* Observações */
+.notesCard {
+  margin-top: 16px;
+  background: var(--color-surface, #fff);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  border: 1px solid var(--color-divider, #e2e8f0);
+}
+
+.notesHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.notesIcon {
+  color: var(--color-animal);
+  font-size: 18px;
+}
+
+.notesLabel {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--color-text-muted, #64748b);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.notesText {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--color-text, #1e293b);
+  line-height: 1.6;
+}
+
+/* Modal fullscreen da foto */
+.fullscreenModal {
+  --width: 100%;
+  --height: 100%;
+  --border-radius: 0;
+  --background: rgba(10, 10, 12, 0.96);
+  --box-shadow: none;
+}
+
+.fullscreenContent {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.fullscreenImg {
+  max-width: 92%;
+  max-height: 92%;
+  object-fit: contain;
+  border-radius: 8px;
+  animation: zoomIn 0.18s ease;
+}
+
+@keyframes zoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.closeBtn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border: none;
+  font-size: 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.closeBtn:hover {
+  background: rgba(255, 255, 255, 0.22);
+}

@@ -1,0 +1,614 @@
+/* =========================
+   DESIGN TOKENS
+========================= */
+
+:root {
+
+  --font-family-base: 'Ubuntu', 'Segoe UI', sans-serif;
+  --ion-font-family: var(--font-family-base);
+
+  /* brand */
+  --color-primary: #0b5fa8;
+  --color-secondary: #2ab7ca;
+  --color-primary-hover: #0a4f8b;
+  --color-primary-active: #083d6b;
+  --color-focus-ring: rgba(11, 95, 168, 0.30);
+
+  /* surfaces */
+  --color-bg: #f3f8fc;
+  --color-surface: #ffffff;
+  --color-surface-alt: #eaf2f8;
+  --app-background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+
+  /* text */
+  --color-text: #0e1e2b;
+  /* Aumenta contraste do texto secundário para melhorar legibilidade */
+  --color-text-muted: #516174;
+
+  /* ui */
+  --color-divider: rgba(14, 30, 43, 0.16);
+
+  /* feedback */
+  --color-success: #1f9d60;
+  --color-danger: #d14343;
+  --color-warning: #d99000;
+  --color-info: #2196c8;
+
+  /* entity accents */
+  --color-animal: #1f9d60;
+  --color-vacina: #0b5fa8;
+  --color-procedimento: #d99000;
+  --color-consulta: #8b5cf6;
+  --color-medicamento: #dc2626;
+
+  /* pwa/mobile */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --touch-target-min: 44px;
+
+  /* IONIC MAPPING */
+  --ion-color-primary: var(--color-primary);
+  --ion-color-primary-rgb: 11, 95, 168;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: var(--color-primary-active);
+  --ion-color-primary-tint: var(--color-primary-hover);
+
+  --ion-color-secondary: var(--color-secondary);
+  --ion-color-secondary-rgb: 42, 183, 202;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+
+  --ion-color-medium: #5f6f80;
+  --ion-color-medium-rgb: 95, 111, 128;
+  --ion-color-medium-contrast: #ffffff;
+  --ion-color-medium-contrast-rgb: 255, 255, 255;
+
+  --ion-color-dark: #1b2a38;
+  --ion-color-dark-rgb: 27, 42, 56;
+  --ion-color-dark-contrast: #ffffff;
+  --ion-color-dark-contrast-rgb: 255, 255, 255;
+
+  --ion-color-tertiary: #eaf2f8;
+  --ion-color-tertiary-rgb: 234, 242, 248;
+  --ion-color-tertiary-contrast: #000000;
+  --ion-color-tertiary-contrast-rgb: 0, 0, 0;
+
+  --ion-background-color: var(--color-bg);
+  --ion-text-color: var(--color-text);
+  --ion-item-background: var(--color-surface);
+  /* scrollbar padrão (light) */
+  --scrollbar-thumb: rgba(14, 30, 43, 0.22);
+  /* sombras */
+  --shadow-sm: 0 4px 14px rgba(4, 24, 44, 0.08);
+  --shadow-md: 0 8px 24px rgba(4, 24, 44, 0.10);
+  --shadow-lg: 0 12px 32px rgba(4, 24, 44, 0.14);
+  --ion-text-color-step-50: color-mix(in srgb, var(--color-text) 95%, var(--color-bg));
+  --ion-text-color-step-150: color-mix(in srgb, var(--color-text) 85%, var(--color-bg));
+  --ion-text-color-step-300: color-mix(in srgb, var(--color-text) 70%, var(--color-bg));
+  --ion-text-color-step-400: color-mix(in srgb, var(--color-text) 60%, var(--color-bg));
+  --ion-text-color-step-650: color-mix(in srgb, var(--color-text) 35%, var(--color-bg));
+
+  --ion-background-color-step-50: color-mix(in srgb, var(--color-bg) 95%, var(--color-text));
+  --ion-background-color-step-150: color-mix(in srgb, var(--color-bg) 85%, var(--color-text));
+}
+
+/* =========================
+   DARK MODE — toggle manual (#root[data-theme="dark"])
+========================= */
+
+
+:root[data-theme="dark"],
+#root[data-theme="dark"] {
+  --color-primary: #00b2e5;
+  --color-secondary: #1e6ba8;
+  --color-primary-hover: #2ab3f0;
+  --color-primary-active: #1993cc;
+  --color-focus-ring: rgba(64, 196, 255, 0.35);
+
+  --color-bg: #0f1722;
+  --color-surface: #172230;
+  --color-surface-alt: #203044;
+  --app-background: linear-gradient(145deg, #0f1722 0%, #132235 55%, #0b304d 100%);
+
+  --color-text: #f4f8ff;
+  --color-text-muted: #c4d2e2;
+
+  --color-divider: rgba(236, 243, 251, 0.16);
+
+  --color-success: #35c37b;
+  --color-danger: #ff6b6b;
+  --color-warning: #f4bf4f;
+  --color-info: #5bc0eb;
+
+  /* entity accents */
+  --color-animal: #2dd47a;
+  --color-vacina: #40b4ff;
+  --color-procedimento: #f0b232;
+  --color-consulta: #a78bfa;
+  --color-medicamento: #ef4444;
+
+  /* IONIC MAPPING */
+  --ion-color-primary: var(--color-primary);
+  --ion-color-primary-rgb: 64, 196, 255;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: var(--color-primary-active);
+  --ion-color-primary-tint: var(--color-primary-hover);
+
+  --ion-color-secondary: var(--color-secondary);
+  --ion-color-secondary-rgb: 30, 107, 168;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+
+  --ion-color-medium: #c4d2e2;
+  --ion-color-medium-rgb: 196, 210, 226;
+  --ion-color-medium-contrast: #0f1722;
+  --ion-color-medium-contrast-rgb: 15, 23, 34;
+
+  --ion-color-dark: #f4f8ff;
+  --ion-color-dark-rgb: 244, 248, 255;
+  --ion-color-dark-contrast: #0f1722;
+  --ion-color-dark-contrast-rgb: 15, 23, 34;
+
+  --ion-color-tertiary: #203044;
+  --ion-color-tertiary-rgb: 32, 48, 68;
+  --ion-color-tertiary-contrast: #ecf3fb;
+  --ion-color-tertiary-contrast-rgb: 236, 243, 251;
+
+  --ion-background-color: var(--color-bg);
+  --ion-text-color: var(--color-text);
+  --ion-item-background: var(--color-surface);
+  /* scrollbar (dark) */
+  --scrollbar-thumb: rgba(236, 243, 251, 0.22);
+  /* sombras (dark) */
+  --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 14px 34px rgba(0, 0, 0, 0.58);
+  --ion-color-step-50: #172230;
+  --ion-color-step-100: #203044;
+  --ion-color-step-200: #2a3a4d;
+  --ion-color-step-300: #36475c;
+  --ion-color-step-400: #4b5d73;
+  --ion-color-step-500: #62748a;
+  --ion-color-step-600: #7b8ca1;
+  --ion-color-step-700: #96a5b8;
+  --ion-color-step-800: #b3c0d0;
+  --ion-color-step-900: #d2dce8;
+}
+
+/* =========================
+   DARK MODE — preferência do sistema
+========================= */
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --color-primary: #40c4ff;
+    --color-secondary: #2ce0c9;
+    --color-primary-hover: #2ab3f0;
+    --color-primary-active: #1993cc;
+    --color-focus-ring: rgba(64, 196, 255, 0.35);
+
+    --color-bg: #0f1722;
+    --color-surface: #172230;
+    --color-surface-alt: #203044;
+    --app-background: linear-gradient(145deg, var(--color-bg) 0%, var(--color-primary) 65%, var(--color-secondary) 100%);
+
+    --color-text: #f4f8ff;
+    --color-text-muted: #c4d2e2;
+
+    --color-divider: rgba(236, 243, 251, 0.16);
+
+    --color-success: #35c37b;
+    --color-danger: #ff6b6b;
+    --color-warning: #f4bf4f;
+    --color-info: #5bc0eb;
+
+    /* entity accents */
+    --color-animal: #2dd47a;
+    --color-vacina: #40b4ff;
+    --color-procedimento: #f0b232;
+    --color-consulta: #a78bfa;
+    --color-medicamento: #ef4444;
+
+    /* IONIC MAPPING */
+    --ion-color-primary: var(--color-primary);
+    --ion-color-primary-rgb: 64, 196, 255;
+    --ion-color-primary-contrast: #ffffff;
+    --ion-color-primary-contrast-rgb: 255, 255, 255;
+    --ion-color-primary-shade: var(--color-primary-active);
+    --ion-color-primary-tint: var(--color-primary-hover);
+
+    --ion-color-secondary: var(--color-secondary);
+    --ion-color-secondary-rgb: 30, 107, 168;
+    --ion-color-secondary-contrast: #ffffff;
+    --ion-color-secondary-contrast-rgb: 255, 255, 255;
+
+    --ion-color-medium: #c4d2e2;
+    --ion-color-medium-rgb: 196, 210, 226;
+    --ion-color-medium-contrast: #0f1722;
+    --ion-color-medium-contrast-rgb: 15, 23, 34;
+
+    --ion-color-dark: #f4f8ff;
+    --ion-color-dark-rgb: 244, 248, 255;
+    --ion-color-dark-contrast: #0f1722;
+    --ion-color-dark-contrast-rgb: 15, 23, 34;
+
+    --ion-color-tertiary: #203044;
+    --ion-color-tertiary-rgb: 32, 48, 68;
+    --ion-color-tertiary-contrast: #ecf3fb;
+    --ion-color-tertiary-contrast-rgb: 236, 243, 251;
+
+    --ion-background-color: var(--color-bg);
+    --ion-text-color: var(--color-text);
+    --ion-item-background: var(--color-surface);
+    --ion-color-step-50: #172230;
+    --ion-color-step-100: #203044;
+    --ion-color-step-200: #2a3a4d;
+    --ion-color-step-300: #36475c;
+    --ion-color-step-400: #4b5d73;
+    --ion-color-step-500: #62748a;
+    --ion-color-step-600: #7b8ca1;
+    --ion-color-step-700: #96a5b8;
+    --ion-color-step-800: #b3c0d0;
+    --ion-color-step-900: #d2dce8;
+    /* scrollbar (prefers dark) */
+    --scrollbar-thumb: rgba(236, 243, 251, 0.22);
+    /* sombras (prefers dark) */
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.04);
+    --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.05);
+    --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  }
+}
+
+/* =========================
+   BOOTSTRAP MAPPING
+========================= */
+
+:root {
+  --bs-body-bg: var(--color-bg);
+  --bs-body-color: var(--color-text);
+  --bs-emphasis-color: var(--color-text);
+  --bs-secondary-color: var(--color-text-muted);
+  --bs-heading-color: var(--color-text);
+
+  --bs-border-color: var(--color-divider);
+
+  --bs-primary: var(--color-primary);
+  --bs-secondary: var(--color-secondary);
+
+  --bs-success: var(--color-success);
+  --bs-danger: var(--color-danger);
+  --bs-warning: var(--color-warning);
+  --bs-info: var(--color-info);
+
+  --bs-link-color: var(--color-primary);
+  --bs-link-hover-color: var(--color-secondary);
+  --bs-focus-ring-color: var(--color-focus-ring);
+
+  --bs-card-bg: var(--color-surface);
+  --bs-card-color: var(--color-text);
+  --bs-modal-bg: var(--color-surface);
+  --bs-modal-color: var(--color-text);
+  --bs-dropdown-bg: var(--color-surface);
+  --bs-dropdown-color: var(--color-text);
+  --bs-dropdown-link-color: var(--color-text);
+  --bs-dropdown-border-color: var(--color-divider);
+  --bs-tertiary-bg: var(--color-surface-alt);
+  --bs-secondary-bg: var(--color-surface-alt);
+  --bs-form-control-bg: var(--color-surface);
+  --bs-form-control-color: var(--color-text);
+  --bs-form-control-border-color: var(--color-divider);
+}
+
+/* =========================
+   BASE GLOBAL
+========================= */
+
+html {
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
+}
+
+:root[data-theme="dark"],
+#root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  min-height: 100dvh;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-family-base);
+  padding-right: var(--safe-right);
+  padding-bottom: var(--safe-bottom);
+  padding-left: var(--safe-left);
+}
+
+#root {
+  min-height: 100dvh;
+}
+
+/* superfícies comuns */
+.card,
+.modal-content,
+.dropdown-menu {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+/* componentes Bootstrap críticos */
+.navbar,
+.offcanvas,
+.table,
+.table> :not(caption)>*>* {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+.offcanvas,
+.dropdown-menu,
+.table,
+.table> :not(caption)>*>* {
+  border-color: var(--color-divider);
+}
+
+.form-control,
+.form-select,
+.input-group-text,
+.form-check-input {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border-color: var(--color-divider);
+}
+
+.form-control::placeholder {
+  color: var(--color-text-muted);
+}
+
+/* utilitários de tema para interação */
+.u-theme-surface {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border-color: var(--color-divider);
+}
+
+.u-theme-focus-ring:focus-visible {
+  outline: 0;
+  box-shadow: 0 0 0 0.2rem var(--color-focus-ring);
+}
+
+.u-theme-interactive {
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.1s ease;
+}
+
+.u-theme-interactive:hover {
+  filter: brightness(0.98);
+}
+
+.u-theme-interactive:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--color-primary);
+  --bs-btn-border-color: var(--color-primary);
+  --bs-btn-hover-bg: var(--color-primary-hover);
+  --bs-btn-hover-border-color: var(--color-primary-hover);
+  --bs-btn-active-bg: var(--color-primary-active);
+  --bs-btn-active-border-color: var(--color-primary-active);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--color-primary);
+  --bs-btn-border-color: var(--color-primary);
+  --bs-btn-hover-bg: var(--color-primary);
+  --bs-btn-hover-border-color: var(--color-primary);
+  --bs-btn-active-bg: var(--color-primary-hover);
+  --bs-btn-active-border-color: var(--color-primary-hover);
+}
+
+.btn:focus-visible,
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus,
+.page-link:focus,
+.nav-link:focus-visible,
+.dropdown-item:focus-visible {
+  box-shadow: 0 0 0 0.2rem var(--color-focus-ring);
+}
+
+/* texto secundário */
+.text-muted {
+  color: var(--color-text-muted) !important;
+}
+
+/* divisores */
+hr,
+.border,
+.border-top,
+.border-bottom {
+  border-color: var(--color-divider) !important;
+}
+
+/* =========================
+   LINKS E INTERAÇÕES
+========================= */
+
+a {
+  color: var(--color-primary);
+}
+
+/* Force menu overlay above header and other overlays */
+ion-menu.menu-type-overlay,
+ion-menu.menu-type-overlay .menu-inner,
+ion-menu.menu-type-overlay.show-menu {
+  position: fixed !important;
+  z-index: 2147483646 !important;
+  /* very large, just below browser max */
+  top: 0 !important;
+  left: 0 !important;
+}
+
+/* Ensure router outlet and pages stay behind when menu open */
+ion-router-outlet.menu-content,
+ion-router-outlet.menu-content-overlay,
+.menu-content-overlay,
+.menu-content {
+  z-index: 100 !important;
+}
+
+a:hover {
+  opacity: 0.85;
+}
+
+/* =========================
+   TRANSIÇÃO SUAVE
+========================= */
+
+* {
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+/* =========================
+   PWA / MOBILE AJUSTES
+========================= */
+
+input,
+textarea,
+select {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border-color: var(--color-divider);
+}
+
+/* evita zoom em iOS ao focar inputs */
+input,
+textarea,
+select,
+button {
+  font-size: 16px;
+}
+
+/* remove highlight feio no mobile */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+ion-button,
+ion-back-button {
+  --border-width: 0;
+}
+
+ion-item {
+  --highlight-height: 0;
+  --highlight-color-focused: transparent;
+  --highlight-color-valid: transparent;
+  --highlight-color-invalid: transparent;
+}
+
+/* =========================
+   SCROLLBAR (opcional)
+========================= */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 4px;
+}
+
+/* (Removido) variáveis duplicadas movidas para :root e dark blocks */
+
+/* seleção de texto com bom contraste */
+::selection {
+  background: var(--color-primary);
+  color: var(--ion-color-primary-contrast);
+}
+
+@media (max-width: 991.98px) {
+  .offcanvas {
+    width: min(92vw, 360px);
+  }
+
+  .container,
+  .container-fluid {
+    padding-right: max(12px, var(--safe-right));
+    padding-left: max(12px, var(--safe-left));
+  }
+}
+
+@media (max-width: 767.98px) {
+  body {
+    font-size: 0.95rem;
+  }
+
+  .btn,
+  .form-control,
+  .form-select,
+  .input-group-text,
+  .nav-link,
+  .dropdown-item {
+    min-height: var(--touch-target-min);
+  }
+
+  .table-responsive,
+  .table-responsive-mobile {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .table> :not(caption)>*>* {
+    white-space: nowrap;
+  }
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-stagger-1 {
+  animation-delay: 0.1s;
+  opacity: 0;
+}
+
+.animate-stagger-2 {
+  animation-delay: 0.2s;
+  opacity: 0;
+}
+
+.animate-stagger-3 {
+  animation-delay: 0.3s;
+  opacity: 0;
+}
+
+.animate-stagger-4 {
+  animation-delay: 0.4s;
+  opacity: 0;
+}

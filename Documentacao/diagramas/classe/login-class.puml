@@ -1,0 +1,23 @@
+@startuml
+
+class User{
+-id: Long
+-name: String
+-Password: String
+}
+
+class Permission{
+-id: Long
+-name: String
+}
+
+class Profile{
+-id: Long
+-name: String
+}
+
+User "0..*" -- "0..*" Profile : possui
+Profile "1..*" -- "0..*" Permission : concede
+User "0..*" -- "0..*" Permission : direto
+
+@enduml
